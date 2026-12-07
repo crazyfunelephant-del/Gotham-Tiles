@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Level 1: Arkham Courtyard &ndash; Gotham Tiles</title>
+  <meta name="description" content="Level 1 of Gotham Tiles, a keyboard-playable Batman mahjong solitaire puzzle made with HTML and CSS only.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="level-1.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <p class="brand-bar"><a class="brand" href="index.html">Gotham Tiles</a> <span class="tagline">A Batman mahjong puzzle built without JavaScript</span></p>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Hub</a></li>
+        <li><a href="how-to-play.html">How to play</a></li>
+        <li><a href="level-1.html" aria-current="page">Level 1</a></li>
+        <li><a href="level-2.html">Level 2</a></li>
+        <li><a href="level-3.html">Level 3</a></li>
+        <li><a href="verification-log.html">Verification log</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Level 1: Arkham Courtyard</h1>
+    <p class="lead">Thirty-six tiles: a wide courtyard of thirty-two with four tiles resting on top. Only the tile at either end of a row is free, so work inward from the edges.</p>
+    <fieldset>
+      <legend>Tile faces</legend>
+      <p class="hint">Use the arrow keys to switch between options.</p>
+      <ul class="choices">
+        <li class="choice"><input type="radio" name="faces" id="faces-both" checked><label for="faces-both">Symbols and names</label></li>
+        <li class="choice"><input type="radio" name="faces" id="faces-names"><label for="faces-names">Names only, larger text</label></li>
+        <li class="choice"><input type="radio" name="faces" id="faces-symbols"><label for="faces-symbols">Large symbols only</label></li>
+      </ul>
+    </fieldset>
+    <form class="board" id="board" aria-label="Level 1 game board" autocomplete="off">
+      <section class="table-area" aria-labelledby="board-title">
+        <h2 id="board-title">Tile table</h2>
+        <ol class="tiles" aria-label="Tiles, listed from the top row down">
+          <li class="tile" id="s1"><input type="checkbox" id="t1"><label for="t1" class="f-hatter"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F3A9;</span><span class="tile-name">Hatter<span class="visually-hidden">, row 1, column 1, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s2"><input type="checkbox" id="t2"><label for="t2" class="f-harley"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x2666;&#xFE0F;</span><span class="tile-name">Harley<span class="visually-hidden">, row 1, column 2, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s3"><input type="checkbox" id="t3"><label for="t3" class="f-scarecrow"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F383;</span><span class="tile-name">Scarecrow<span class="visually-hidden">, row 1, column 3, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s4"><input type="checkbox" id="t4"><label for="t4" class="f-robin"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F426;</span><span class="tile-name">Robin<span class="visually-hidden">, row 1, column 4, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s5"><input type="checkbox" id="t5"><label for="t5" class="f-robin"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F426;</span><span class="tile-name">Robin<span class="visually-hidden">, row 1, column 5, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s6"><input type="checkbox" id="t6"><label for="t6" class="f-bane"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F4AA;</span><span class="tile-name">Bane<span class="visually-hidden">, row 1, column 6, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s7"><input type="checkbox" id="t7"><label for="t7" class="f-gotham"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F303;</span><span class="tile-name">Gotham<span class="visually-hidden">, row 1, column 7, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s8"><input type="checkbox" id="t8"><label for="t8" class="f-catwoman"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F408;</span><span class="tile-name">Catwoman<span class="visually-hidden">, row 1, column 8, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s9"><input type="checkbox" id="t9"><label for="t9" class="f-riddler"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x2753;</span><span class="tile-name">Riddler<span class="visually-hidden">, between rows 1 and 2, between columns 2 and 3, layer 2</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s10"><input type="checkbox" id="t10"><label for="t10" class="f-twoface"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x25D0;</span><span class="tile-name">Two-Face<span class="visually-hidden">, between rows 1 and 2, between columns 6 and 7, layer 2</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s11"><input type="checkbox" id="t11"><label for="t11" class="f-batmobile"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F697;</span><span class="tile-name">Batmobile<span class="visually-hidden">, row 2, column 1, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s12"><input type="checkbox" id="t12"><label for="t12" class="f-bat"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F987;</span><span class="tile-name">Bat<span class="visually-hidden">, row 2, column 2, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s13"><input type="checkbox" id="t13"><label for="t13" class="f-scarecrow"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F383;</span><span class="tile-name">Scarecrow<span class="visually-hidden">, row 2, column 3, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s14"><input type="checkbox" id="t14"><label for="t14" class="f-freeze"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x2744;&#xFE0F;</span><span class="tile-name">Freeze<span class="visually-hidden">, row 2, column 4, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s15"><input type="checkbox" id="t15"><label for="t15" class="f-ivy"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F33F;</span><span class="tile-name">Ivy<span class="visually-hidden">, row 2, column 5, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s16"><input type="checkbox" id="t16"><label for="t16" class="f-penguin"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x2602;&#xFE0F;</span><span class="tile-name">Penguin<span class="visually-hidden">, row 2, column 6, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s17"><input type="checkbox" id="t17"><label for="t17" class="f-gordon"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F6A8;</span><span class="tile-name">Gordon<span class="visually-hidden">, row 2, column 7, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s18"><input type="checkbox" id="t18"><label for="t18" class="f-riddler"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x2753;</span><span class="tile-name">Riddler<span class="visually-hidden">, row 2, column 8, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s19"><input type="checkbox" id="t19"><label for="t19" class="f-bat"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F987;</span><span class="tile-name">Bat<span class="visually-hidden">, row 3, column 1, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s20"><input type="checkbox" id="t20"><label for="t20" class="f-penguin"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x2602;&#xFE0F;</span><span class="tile-name">Penguin<span class="visually-hidden">, row 3, column 2, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s21"><input type="checkbox" id="t21"><label for="t21" class="f-alfred"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x2615;</span><span class="tile-name">Alfred<span class="visually-hidden">, row 3, column 3, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s22"><input type="checkbox" id="t22"><label for="t22" class="f-joker"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F0CF;</span><span class="tile-name">Joker<span class="visually-hidden">, row 3, column 4, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s23"><input type="checkbox" id="t23"><label for="t23" class="f-bane"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F4AA;</span><span class="tile-name">Bane<span class="visually-hidden">, row 3, column 5, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s24"><input type="checkbox" id="t24"><label for="t24" class="f-gotham"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F303;</span><span class="tile-name">Gotham<span class="visually-hidden">, row 3, column 6, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s25"><input type="checkbox" id="t25"><label for="t25" class="f-catwoman"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F408;</span><span class="tile-name">Catwoman<span class="visually-hidden">, row 3, column 7, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s26"><input type="checkbox" id="t26"><label for="t26" class="f-batmobile"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F697;</span><span class="tile-name">Batmobile<span class="visually-hidden">, row 3, column 8, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s27"><input type="checkbox" id="t27"><label for="t27" class="f-hatter"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F3A9;</span><span class="tile-name">Hatter<span class="visually-hidden">, between rows 3 and 4, between columns 2 and 3, layer 2</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s28"><input type="checkbox" id="t28"><label for="t28" class="f-twoface"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x25D0;</span><span class="tile-name">Two-Face<span class="visually-hidden">, between rows 3 and 4, between columns 6 and 7, layer 2</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s29"><input type="checkbox" id="t29"><label for="t29" class="f-gordon"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F6A8;</span><span class="tile-name">Gordon<span class="visually-hidden">, row 4, column 1, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s30"><input type="checkbox" id="t30"><label for="t30" class="f-signal"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F526;</span><span class="tile-name">Signal<span class="visually-hidden">, row 4, column 2, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s31"><input type="checkbox" id="t31"><label for="t31" class="f-joker"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F0CF;</span><span class="tile-name">Joker<span class="visually-hidden">, row 4, column 3, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s32"><input type="checkbox" id="t32"><label for="t32" class="f-freeze"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x2744;&#xFE0F;</span><span class="tile-name">Freeze<span class="visually-hidden">, row 4, column 4, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s33"><input type="checkbox" id="t33"><label for="t33" class="f-ivy"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F33F;</span><span class="tile-name">Ivy<span class="visually-hidden">, row 4, column 5, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s34"><input type="checkbox" id="t34"><label for="t34" class="f-signal"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F526;</span><span class="tile-name">Signal<span class="visually-hidden">, row 4, column 6, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s35"><input type="checkbox" id="t35"><label for="t35" class="f-alfred"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x2615;</span><span class="tile-name">Alfred<span class="visually-hidden">, row 4, column 7, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          <li class="tile" id="s36"><input type="checkbox" id="t36"><label for="t36" class="f-harley"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x2666;&#xFE0F;</span><span class="tile-name">Harley<span class="visually-hidden">, row 4, column 8, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+        </ol>
+      </section>
+      <p class="status"><span>Tiles cleared: <span class="count-cleared"></span> of 36</span> <span>Selected, waiting for a match: <span class="count-picked"></span></span></p>
+      <p class="hint">If two selected tiles do not match, move to one of them and press <kbd>Space</kbd> to release it.</p>
+      <fieldset>
+        <legend>Tools</legend>
+        <p class="tools">
+          <span class="choice"><input type="checkbox" id="hint"><label for="hint">Bat-Computer hints (mark free matching pairs with a star)</label></span>
+          <button type="reset" class="button secondary">Restart level</button>
+        </p>
+      </fieldset>
+      <section class="win" aria-labelledby="win-title">
+        <span class="win-signal" aria-hidden="true">&#x1F987;</span>
+        <h2 id="win-title">Case closed!</h2>
+        <p>Arkham is quiet again. Wayne Manor needs you next.</p>
+        <ul class="actions">
+          <li><a class="button" href="level-2.html">Continue to Level 2</a></li>
+          <li><button type="reset" class="button secondary">Play this level again</button></li>
+        </ul>
+      </section>
+    </form>
+    <section aria-labelledby="keys-title">
+      <h2 id="keys-title">Keyboard controls</h2>
+      <dl class="keys">
+        <dt><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></dt>
+        <dd>Move forward or back between free tiles and controls. Blocked tiles are skipped.</dd>
+        <dt><kbd>Space</kbd></dt>
+        <dd>Select or release the focused tile, or turn hints on and off.</dd>
+        <dt>Arrow keys</dt>
+        <dd>Change the <strong>Tile faces</strong> option.</dd>
+        <dt><kbd>Enter</kbd></dt>
+        <dd>Press <strong>Restart level</strong> or follow a link.</dd>
+      </dl>
+      <p>After a pair clears, press <kbd>Tab</kbd> to continue to the next free tile. Full rules are on the <a href="how-to-play.html">How to play</a> page.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="verification-log.html">Verification log</a></li>
+        <li><a href="how-to-play.html">How to play</a></li>
+        <li><a href="index.html">Level hub</a></li>
+      </ul>
+    </nav>
+    <p class="disclaimer">Gotham Tiles is a non-commercial fan project and student exercise. Batman and related characters are trademarks of DC Comics. This site is not affiliated with or endorsed by DC Comics.</p>
+  </footer>
+</body>
+</html>

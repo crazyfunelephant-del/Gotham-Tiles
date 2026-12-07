@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Play &ndash; Gotham Tiles</title>
+  <meta name="description" content="Rules, keyboard controls and a practice table for Gotham Tiles, a Batman mahjong solitaire game.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="practice.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <p class="brand-bar"><a class="brand" href="index.html">Gotham Tiles</a> <span class="tagline">A Batman mahjong puzzle built without JavaScript</span></p>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Hub</a></li>
+        <li><a href="how-to-play.html" aria-current="page">How to play</a></li>
+        <li><a href="level-1.html">Level 1</a></li>
+        <li><a href="level-2.html">Level 2</a></li>
+        <li><a href="level-3.html">Level 3</a></li>
+        <li><a href="verification-log.html">Verification log</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>How to play</h1>
+    <p class="lead">Mahjong solitaire is a matching game. Remove every tile from the table by clearing matching pairs, but you may only pick up tiles that are free.</p>
+
+    <section aria-labelledby="free-title">
+      <h2 id="free-title">Which tiles are free?</h2>
+      <ul class="feature-list">
+        <li><strong>Nothing on top</strong> A tile with another tile resting on it, even partly, is covered.</li>
+        <li><strong>One side open</strong> The tile must have no neighbour on its left, or no neighbour on its right, in the same layer.</li>
+        <li><strong>Blocked tiles are marked</strong> Blocked tiles turn grey, show a padlock and are skipped by the <kbd>Tab</kbd> key.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="keys-table-title">
+      <h2 id="keys-table-title">Keyboard controls</h2>
+      <table>
+        <caption>Keys used to play Gotham Tiles</caption>
+        <thead>
+          <tr>
+            <th scope="col">Key</th>
+            <th scope="col">What it does</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><kbd>Tab</kbd></th>
+            <td>Move to the next free tile or control. Blocked and cleared tiles are skipped.</td>
+          </tr>
+          <tr>
+            <th scope="row"><kbd>Shift</kbd> + <kbd>Tab</kbd></th>
+            <td>Move back to the previous free tile or control.</td>
+          </tr>
+          <tr>
+            <th scope="row"><kbd>Space</kbd></th>
+            <td>Select the focused tile, or release it if it is already selected. Also turns hints on and off.</td>
+          </tr>
+          <tr>
+            <th scope="row">Arrow keys</th>
+            <td>Choose a different <strong>Tile faces</strong> option.</td>
+          </tr>
+          <tr>
+            <th scope="row"><kbd>Enter</kbd></th>
+            <td>Follow a link or press a button such as <strong>Restart level</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="tutorial" id="tutorial" aria-labelledby="tutorial-title">
+      <h2 id="tutorial-title">Step-by-step briefing</h2>
+      <p>Choose a step to show only that step, or choose <strong>All steps</strong> to see the whole briefing.</p>
+      <nav class="step-nav" aria-label="Briefing steps">
+        <ol>
+          <li><a href="#tutorial">All steps</a></li>
+          <li><a href="#step-1">Step 1</a></li>
+          <li><a href="#step-2">Step 2</a></li>
+          <li><a href="#step-3">Step 3</a></li>
+          <li><a href="#step-4">Step 4</a></li>
+        </ol>
+      </nav>
+      <ol class="steps">
+        <li class="step" id="step-1">
+          <h3>Step 1: Survey the table</h3>
+          <p>Press <kbd>Tab</kbd> to move through the tiles. Only free tiles take focus, and each one announces its name and position, such as &ldquo;Joker, row 1, column 4, layer 1&rdquo;.</p>
+          <ul class="step-links">
+            <li><a href="#step-2">Next: Step 2</a></li>
+          </ul>
+        </li>
+        <li class="step" id="step-2">
+          <h3>Step 2: Select a tile</h3>
+          <p>Press <kbd>Space</kbd> on a free tile. It turns yellow and shows a tick. Pressing <kbd>Space</kbd> again releases it.</p>
+          <ul class="step-links">
+            <li><a href="#step-1">Back: Step 1</a></li>
+            <li><a href="#step-3">Next: Step 3</a></li>
+          </ul>
+        </li>
+        <li class="step" id="step-3">
+          <h3>Step 3: Find its twin</h3>
+          <p>Select the other free tile with the same name. Both tiles leave the table and the cleared count goes up by two. If you picked two different tiles, release one with <kbd>Space</kbd>.</p>
+          <ul class="step-links">
+            <li><a href="#step-2">Back: Step 2</a></li>
+            <li><a href="#step-4">Next: Step 4</a></li>
+          </ul>
+        </li>
+        <li class="step" id="step-4">
+          <h3>Step 4: Plan ahead</h3>
+          <p>Clearing a pair can free the tiles beneath it or beside it. Stuck? Turn on <strong>Bat-Computer hints</strong> to star every free matching pair, or use <strong>Restart level</strong>.</p>
+          <ul class="step-links">
+            <li><a href="#step-3">Back: Step 3</a></li>
+            <li><a href="#practice-title">Try the practice table</a></li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="practice-title">
+      <h2 id="practice-title">Practice table</h2>
+      <p>Six tiles and three pairs. Two tiles sit on top of the bottom row, so start with the top layer.</p>
+      <form class="board" id="practice" aria-label="Practice game board" autocomplete="off">
+        <section class="table-area" aria-labelledby="practice-table-title">
+          <h3 id="practice-table-title">Practice tiles</h3>
+          <ol class="tiles" aria-label="Practice tiles">
+            <li class="tile" id="ps1"><input type="checkbox" id="pt1"><label for="pt1" class="f-joker"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F0CF;</span><span class="tile-name">Joker<span class="visually-hidden">, row 1, column 1, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+            <li class="tile" id="ps2"><input type="checkbox" id="pt2"><label for="pt2" class="f-penguin"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x2602;&#xFE0F;</span><span class="tile-name">Penguin<span class="visually-hidden">, row 1, column 2, layer 2</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+            <li class="tile" id="ps3"><input type="checkbox" id="pt3"><label for="pt3" class="f-joker"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F0CF;</span><span class="tile-name">Joker<span class="visually-hidden">, row 1, column 2, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+            <li class="tile" id="ps4"><input type="checkbox" id="pt4"><label for="pt4" class="f-bat"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F987;</span><span class="tile-name">Bat<span class="visually-hidden">, row 1, column 3, layer 2</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+            <li class="tile" id="ps5"><input type="checkbox" id="pt5"><label for="pt5" class="f-penguin"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x2602;&#xFE0F;</span><span class="tile-name">Penguin<span class="visually-hidden">, row 1, column 3, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+            <li class="tile" id="ps6"><input type="checkbox" id="pt6"><label for="pt6" class="f-bat"><span class="tile-badge" aria-hidden="true"></span><span class="tile-symbol" aria-hidden="true">&#x1F987;</span><span class="tile-name">Bat<span class="visually-hidden">, row 1, column 4, layer 1</span><span class="visually-hidden sr-state sr-blocked">, blocked</span><span class="visually-hidden sr-state sr-hint">, hint: a free match is available</span></span></label></li>
+          </ol>
+        </section>
+        <p class="status"><span>Tiles cleared: <span class="count-cleared"></span> of 6</span> <span>Selected, waiting for a match: <span class="count-picked"></span></span></p>
+        <p class="tools"><button type="reset" class="button secondary">Reset practice</button></p>
+        <section class="win" aria-labelledby="practice-win-title">
+          <span class="win-signal" aria-hidden="true">&#x1F987;</span>
+          <h3 id="practice-win-title">Training complete!</h3>
+          <p>You are ready for the streets of Gotham.</p>
+          <ul class="actions">
+            <li><a class="button" href="level-1.html">Start Level 1</a></li>
+            <li><button type="reset" class="button secondary">Practise again</button></li>
+          </ul>
+        </section>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="verification-log.html">Verification log</a></li>
+        <li><a href="how-to-play.html">How to play</a></li>
+        <li><a href="index.html">Level hub</a></li>
+      </ul>
+    </nav>
+    <p class="disclaimer">Gotham Tiles is a non-commercial fan project and student exercise. Batman and related characters are trademarks of DC Comics. This site is not affiliated with or endorsed by DC Comics.</p>
+  </footer>
+</body>
+</html>

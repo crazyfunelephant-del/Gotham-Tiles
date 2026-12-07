@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verification Log &ndash; Gotham Tiles</title>
+  <meta name="description" content="How the Gotham Tiles site was built and checked, with validator, accessibility and keyboard evidence.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <p class="brand-bar"><a class="brand" href="index.html">Gotham Tiles</a> <span class="tagline">A Batman mahjong puzzle built without JavaScript</span></p>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Hub</a></li>
+        <li><a href="how-to-play.html">How to play</a></li>
+        <li><a href="level-1.html">Level 1</a></li>
+        <li><a href="level-2.html">Level 2</a></li>
+        <li><a href="level-3.html">Level 3</a></li>
+        <li><a href="verification-log.html" aria-current="page">Verification log</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Verification log</h1>
+    <dl class="details">
+      <dt>Name</dt>
+      <dd>Emily Goodwin</dd>
+      <dt>Site</dt>
+      <dd><a href="https://egoodwnc.neocities.org/">https://egoodwnc.neocities.org/</a></dd>
+      <dt>Project</dt>
+      <dd>Gotham Tiles &ndash; a Batman mahjong solitaire game with no JavaScript</dd>
+    </dl>
+
+    <section aria-labelledby="built-title">
+      <h2 id="built-title">How I built this</h2>
+      <p>I built the Gotham Tiles game using VS Code and an AI assistant through my GitHub Copilot subscription.</p>
+      <p>Here&rsquo;s the instructions I gave AI in VS Code Chat in Agent mode:</p>
+      <ul>
+        <li>Create a Mahjong style game with a Batman theme built with no JavaScript at all</li>
+        <li>State comes from radio buttons, checkboxes and <code>:target</code></li>
+        <li>5 or more web pages</li>
+        <li>A hub page, a how-to-play page, and at least three levels or stages</li>
+        <li>Real interactive state driven by <code>:checked</code>, <code>:target</code> or <code>:has()</code> &ndash; not merely hover effects</li>
+        <li>Fully playable by keyboard alone. This is the hard requirement and the point of the assignment</li>
+        <li>Motion respects <code>prefers-reduced-motion</code></li>
+        <li>Zero validator errors and no axe violations</li>
+        <li>Accessibility WCAG 2.2 AA</li>
+        <li>Do not use div for the web pages</li>
+        <li>Link to common verification-log.html on all pages</li>
+        <li>Change the uploaded verification-log.html to match site stylesheet and formatting</li>
+        <li>Optimize the site to work with Neocities</li>
+        <li>Base the CSS style of the site on <a href="https://egoodwnc.neocities.org/">egoodwnc.neocities.org</a></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="state-title">
+      <h2 id="state-title">Where the game state lives</h2>
+      <table>
+        <caption>Each piece of interactive state and the HTML and CSS feature behind it</caption>
+        <thead>
+          <tr>
+            <th scope="col">Feature</th>
+            <th scope="col">State source</th>
+            <th scope="col">How CSS reacts</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Selecting tiles</th>
+            <td>One checkbox per tile</td>
+            <td><code>input:checked + label</code> turns the tile yellow and adds a tick.</td>
+          </tr>
+          <tr>
+            <th scope="row">Clearing pairs</th>
+            <td>Both checkboxes of a pair checked</td>
+            <td><code>#board:has(#t1:checked):has(#t7:checked)</code> hides the pair and increments a CSS counter.</td>
+          </tr>
+          <tr>
+            <th scope="row">Blocked tiles</th>
+            <td>Checkboxes of covering and neighbouring tiles</td>
+            <td><code>:not(:has(&hellip;:checked))</code> sets <code>visibility: hidden</code> on the blocked checkbox, removing it from the tab order.</td>
+          </tr>
+          <tr>
+            <th scope="row">Hints</th>
+            <td>Hint checkbox</td>
+            <td>Stars every pair whose tiles are both free.</td>
+          </tr>
+          <tr>
+            <th scope="row">Winning</th>
+            <td>Every tile checkbox checked</td>
+            <td><code>.board:not(:has(.tile &gt; input:not(:checked)))</code> shows the &ldquo;Case closed&rdquo; panel.</td>
+          </tr>
+          <tr>
+            <th scope="row">Restarting</th>
+            <td>Native <code>&lt;button type="reset"&gt;</code></td>
+            <td>Unchecks every tile in the form without any script.</td>
+          </tr>
+          <tr>
+            <th scope="row">Tile faces option</th>
+            <td>Radio buttons</td>
+            <td><code>body:has(#faces-names:checked)</code> switches between symbols, names or both.</td>
+          </tr>
+          <tr>
+            <th scope="row">Briefing steps</th>
+            <td>URL fragment</td>
+            <td><code>.tutorial:has(.step:target)</code> shows only the targeted step.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="found-title">
+      <h2 id="found-title">What the checks found</h2>
+      <table>
+        <caption>Problems I found when I checked this site, and what I did about them</caption>
+        <thead>
+          <tr>
+            <th scope="col">What was wrong</th>
+            <th scope="col">How I found it</th>
+            <th scope="col">What I changed, and why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Tile names were read with an extra space, such as &ldquo;Robin , row 1&rdquo;</th>
+            <td>Reading the accessibility tree in the browser</td>
+            <td>Moved the hidden position and state text inside the tile name. Chrome still shows one space before the comma; screen readers pause on the comma either way, so I kept the standard visually-hidden pattern instead of zero-size text that some screen readers skip.</td>
+          </tr>
+          <tr>
+            <th scope="row">Pressing <kbd>Tab</kbd> and <kbd>Space</kbd> very quickly after a match could reselect a tile that was still fading out</th>
+            <td>Keyboard-only play-through of every level</td>
+            <td>Shortened the fade from 0.35 to 0.25 seconds. With reduced motion turned on there is no fade at all.</td>
+          </tr>
+          <tr>
+            <th scope="row">Long names such as &ldquo;Scarecrow&rdquo; broke in the middle of the word on phones</th>
+            <td>Checking the boards at 320, 360 and 400 pixels wide</td>
+            <td>Added a media query: on narrow screens, <strong>Symbols and names</strong> shows the symbol only (the name is still announced), and <strong>Names only</strong> keeps tiles readable and lets the table scroll sideways.</td>
+          </tr>
+          <tr>
+            <th scope="row">When the levels grew to 36, 72 and 108 tiles, randomly dealt boards were often impossible to finish</th>
+            <td>An automatic solver run on every deal while building the site</td>
+            <td>Boards are now dealt by playing the game backwards: each pair is placed on two tiles that are both free at that moment, so every board can be solved.</td>
+          </tr>
+          <tr>
+            <th scope="row">In <strong>Names only</strong>, single long names such as &ldquo;Nightwing&rdquo; spilled past the tile edge</th>
+            <td>Measuring every tile name at 320, 768 and 1280 pixels wide</td>
+            <td>Reduced the names-only text size slightly. No name overflows its tile at any of those widths.</td>
+          </tr>
+          <tr>
+            <th scope="row">axe asked for a manual contrast check on the board heading and on overlapped tiles</th>
+            <td>axe &ldquo;needs review&rdquo; results</td>
+            <td>Measured by hand: the heading is about 17:1 on the dark table and grey blocked-tile text is about 6:1. Both pass AA, so no change was needed.</td>
+          </tr>
+          <tr>
+            <th scope="row">This log failed the Nu Html Checker because of leftover template placeholders inside a table</th>
+            <td>W3C Nu Html Checker</td>
+            <td>Replaced the placeholders with these rows and checked the page again.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="evidence-title">
+      <h2 id="evidence-title">Evidence</h2>
+      <p>The W3C Nu Html Checker and axe accessibility checks were run on all seven pages, including this verification log, and every level was completed using only the keyboard. All five stylesheets also passed the W3C CSS Validator with 0 errors.</p>
+      <table>
+        <caption>Results for each page</caption>
+        <thead>
+          <tr>
+            <th scope="col">Page</th>
+            <th scope="col">Nu Html Checker</th>
+            <th scope="col">axe (WCAG 2.2 AA)</th>
+            <th scope="col">Keyboard only</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><a href="index.html">Hub</a></th>
+            <td>0 errors, 0 warnings</td>
+            <td>0 violations</td>
+            <td>All links reachable with <kbd>Tab</kbd>; visible focus ring</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="how-to-play.html">How to play</a></th>
+            <td>0 errors, 0 warnings</td>
+            <td>0 violations</td>
+            <td>Briefing steps opened with <kbd>Enter</kbd> (<code>:target</code>); practice table cleared</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="level-1.html">Level 1</a></th>
+            <td>0 errors, 0 warnings</td>
+            <td>0 violations</td>
+            <td>Won: 18 of 18 pairs (36 tiles) cleared</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="level-2.html">Level 2</a></th>
+            <td>0 errors, 0 warnings</td>
+            <td>0 violations</td>
+            <td>Won: 36 of 36 pairs (72 tiles) cleared</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="level-3.html">Level 3</a></th>
+            <td>0 errors, 0 warnings</td>
+            <td>0 violations</td>
+            <td>Won: 54 of 54 pairs (108 tiles); hints, tile faces and Restart also tested</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="verification-log.html">Verification log</a></th>
+            <td>0 errors, 0 warnings</td>
+            <td>0 violations</td>
+            <td>All links reachable with <kbd>Tab</kbd></td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="not_found.html">Page not found</a></th>
+            <td>0 errors, 0 warnings</td>
+            <td>0 violations</td>
+            <td>All links reachable with <kbd>Tab</kbd></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="shots-title">
+      <h2 id="shots-title">Screenshots</h2>
+      <p>Each page was uploaded to the <a href="https://validator.w3.org/nu/">W3C Nu Html Checker</a> and scanned with axe-core 4.10.2 using the WCAG 2.0, 2.1 and 2.2 A and AA rules plus best practices. The screenshots below show the result for every page. Select a screenshot to open it at full size.</p>
+      <ul class="shot-list">
+        <li>
+          <h3>Hub</h3>
+          <figure>
+            <a href="screenshots/w3c-index.png"><img src="screenshots/w3c-index.png" width="1100" height="560" loading="lazy" alt="W3C Nu Html Checker results for index.html: Document checking completed. No errors or warnings to show."></a>
+            <figcaption>W3C Nu Html Checker: no errors or warnings</figcaption>
+          </figure>
+          <figure>
+            <a href="screenshots/axe-index.png"><img src="screenshots/axe-index.png" width="1100" height="560" loading="lazy" alt="axe-core 4.10.2 results panel over index.html: 0 violations for WCAG 2.2 AA and best-practice rules."></a>
+            <figcaption>axe-core: 0 violations</figcaption>
+          </figure>
+        </li>
+        <li>
+          <h3>How to play</h3>
+          <figure>
+            <a href="screenshots/w3c-how-to-play.png"><img src="screenshots/w3c-how-to-play.png" width="1100" height="560" loading="lazy" alt="W3C Nu Html Checker results for how-to-play.html: Document checking completed. No errors or warnings to show."></a>
+            <figcaption>W3C Nu Html Checker: no errors or warnings</figcaption>
+          </figure>
+          <figure>
+            <a href="screenshots/axe-how-to-play.png"><img src="screenshots/axe-how-to-play.png" width="1100" height="560" loading="lazy" alt="axe-core 4.10.2 results panel over how-to-play.html: 0 violations for WCAG 2.2 AA and best-practice rules."></a>
+            <figcaption>axe-core: 0 violations</figcaption>
+          </figure>
+        </li>
+        <li>
+          <h3>Level 1</h3>
+          <figure>
+            <a href="screenshots/w3c-level-1.png"><img src="screenshots/w3c-level-1.png" width="1100" height="560" loading="lazy" alt="W3C Nu Html Checker results for level-1.html: Document checking completed. No errors or warnings to show."></a>
+            <figcaption>W3C Nu Html Checker: no errors or warnings</figcaption>
+          </figure>
+          <figure>
+            <a href="screenshots/axe-level-1.png"><img src="screenshots/axe-level-1.png" width="1100" height="560" loading="lazy" alt="axe-core 4.10.2 results panel over level-1.html: 0 violations for WCAG 2.2 AA and best-practice rules."></a>
+            <figcaption>axe-core: 0 violations</figcaption>
+          </figure>
+        </li>
+        <li>
+          <h3>Level 2</h3>
+          <figure>
+            <a href="screenshots/w3c-level-2.png"><img src="screenshots/w3c-level-2.png" width="1100" height="560" loading="lazy" alt="W3C Nu Html Checker results for level-2.html: Document checking completed. No errors or warnings to show."></a>
+            <figcaption>W3C Nu Html Checker: no errors or warnings</figcaption>
+          </figure>
+          <figure>
+            <a href="screenshots/axe-level-2.png"><img src="screenshots/axe-level-2.png" width="1100" height="560" loading="lazy" alt="axe-core 4.10.2 results panel over level-2.html: 0 violations for WCAG 2.2 AA and best-practice rules."></a>
+            <figcaption>axe-core: 0 violations</figcaption>
+          </figure>
+        </li>
+        <li>
+          <h3>Level 3</h3>
+          <figure>
+            <a href="screenshots/w3c-level-3.png"><img src="screenshots/w3c-level-3.png" width="1100" height="560" loading="lazy" alt="W3C Nu Html Checker results for level-3.html: Document checking completed. No errors or warnings to show."></a>
+            <figcaption>W3C Nu Html Checker: no errors or warnings</figcaption>
+          </figure>
+          <figure>
+            <a href="screenshots/axe-level-3.png"><img src="screenshots/axe-level-3.png" width="1100" height="560" loading="lazy" alt="axe-core 4.10.2 results panel over level-3.html: 0 violations for WCAG 2.2 AA and best-practice rules."></a>
+            <figcaption>axe-core: 0 violations</figcaption>
+          </figure>
+        </li>
+        <li>
+          <h3>Verification log</h3>
+          <figure>
+            <a href="screenshots/w3c-verification-log.png"><img src="screenshots/w3c-verification-log.png" width="1100" height="560" loading="lazy" alt="W3C Nu Html Checker results for verification-log.html: Document checking completed. No errors or warnings to show."></a>
+            <figcaption>W3C Nu Html Checker: no errors or warnings</figcaption>
+          </figure>
+          <figure>
+            <a href="screenshots/axe-verification-log.png"><img src="screenshots/axe-verification-log.png" width="1100" height="560" loading="lazy" alt="axe-core 4.10.2 results panel over verification-log.html: 0 violations for WCAG 2.2 AA and best-practice rules."></a>
+            <figcaption>axe-core: 0 violations</figcaption>
+          </figure>
+        </li>
+        <li>
+          <h3>Page not found</h3>
+          <figure>
+            <a href="screenshots/w3c-not_found.png"><img src="screenshots/w3c-not_found.png" width="1100" height="560" loading="lazy" alt="W3C Nu Html Checker results for not_found.html: Document checking completed. No errors or warnings to show."></a>
+            <figcaption>W3C Nu Html Checker: no errors or warnings</figcaption>
+          </figure>
+          <figure>
+            <a href="screenshots/axe-not_found.png"><img src="screenshots/axe-not_found.png" width="1100" height="560" loading="lazy" alt="axe-core 4.10.2 results panel over not_found.html: 0 violations for WCAG 2.2 AA and best-practice rules."></a>
+            <figcaption>axe-core: 0 violations</figcaption>
+          </figure>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="verification-log.html">Verification log</a></li>
+        <li><a href="how-to-play.html">How to play</a></li>
+        <li><a href="index.html">Level hub</a></li>
+      </ul>
+    </nav>
+    <p class="disclaimer">Gotham Tiles is a non-commercial fan project and student exercise. Batman and related characters are trademarks of DC Comics. This site is not affiliated with or endorsed by DC Comics.</p>
+  </footer>
+</body>
+</html>

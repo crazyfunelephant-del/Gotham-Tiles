@@ -1,0 +1,95 @@
+/* Generated board rules for #practice - plain CSS, no JavaScript */
+#practice .tiles { --cols: 8; --rows: 2; }
+#ps1 { grid-area: 1 / 1 / span 2 / span 2; --z: 0; }
+#ps2 { grid-area: 1 / 3 / span 2 / span 2; --z: 1; }
+#ps3 { grid-area: 1 / 3 / span 2 / span 2; --z: 0; }
+#ps4 { grid-area: 1 / 5 / span 2 / span 2; --z: 1; }
+#ps5 { grid-area: 1 / 5 / span 2 / span 2; --z: 0; }
+#ps6 { grid-area: 1 / 7 / span 2 / span 2; --z: 0; }
+
+@media (max-width: 21.7rem) {
+  body:has(#faces-both:checked) #practice .tile-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  body:has(#faces-both:checked) #practice .tile-symbol {
+    font-size: calc(var(--u) * 1.15);
+  }
+}
+
+/* Blocked tiles: hidden from the tab order and greyed out */
+#practice:not(:has(#pt2:checked)) #ps3 > input,
+#practice:not(:has(#pt5:checked)) #ps3 > input,
+#practice:not(:has(#pt1:checked)):not(:has(#pt5:checked)) #ps3 > input,
+#practice:not(:has(#pt1:checked)):not(:has(#pt2:checked)) #ps3 > input,
+#practice:not(:has(#pt3:checked)):not(:has(#pt5:checked)) #ps3 > input,
+#practice:not(:has(#pt3:checked)):not(:has(#pt2:checked)) #ps3 > input,
+#practice:not(:has(#pt4:checked)) #ps5 > input,
+#practice:not(:has(#pt6:checked)) #ps5 > input,
+#practice:not(:has(#pt3:checked)):not(:has(#pt6:checked)) #ps5 > input,
+#practice:not(:has(#pt3:checked)):not(:has(#pt4:checked)) #ps5 > input,
+#practice:not(:has(#pt1:checked)):not(:has(#pt6:checked)) #ps5 > input,
+#practice:not(:has(#pt1:checked)):not(:has(#pt4:checked)) #ps5 > input {
+  visibility: hidden;
+}
+#practice:not(:has(#pt2:checked)) #ps3 > label,
+#practice:not(:has(#pt5:checked)) #ps3 > label,
+#practice:not(:has(#pt1:checked)):not(:has(#pt5:checked)) #ps3 > label,
+#practice:not(:has(#pt1:checked)):not(:has(#pt2:checked)) #ps3 > label,
+#practice:not(:has(#pt3:checked)):not(:has(#pt5:checked)) #ps3 > label,
+#practice:not(:has(#pt3:checked)):not(:has(#pt2:checked)) #ps3 > label,
+#practice:not(:has(#pt4:checked)) #ps5 > label,
+#practice:not(:has(#pt6:checked)) #ps5 > label,
+#practice:not(:has(#pt3:checked)):not(:has(#pt6:checked)) #ps5 > label,
+#practice:not(:has(#pt3:checked)):not(:has(#pt4:checked)) #ps5 > label,
+#practice:not(:has(#pt1:checked)):not(:has(#pt6:checked)) #ps5 > label,
+#practice:not(:has(#pt1:checked)):not(:has(#pt4:checked)) #ps5 > label {
+  background: #8e939c;
+  border-top-color: #4b5058;
+  box-shadow: 3px 3px 0 #5b5f66, 5px 5px 0 #000;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+#practice:not(:has(#pt2:checked)) #ps3 .tile-badge::before,
+#practice:not(:has(#pt5:checked)) #ps3 .tile-badge::before,
+#practice:not(:has(#pt1:checked)):not(:has(#pt5:checked)) #ps3 .tile-badge::before,
+#practice:not(:has(#pt1:checked)):not(:has(#pt2:checked)) #ps3 .tile-badge::before,
+#practice:not(:has(#pt3:checked)):not(:has(#pt5:checked)) #ps3 .tile-badge::before,
+#practice:not(:has(#pt3:checked)):not(:has(#pt2:checked)) #ps3 .tile-badge::before,
+#practice:not(:has(#pt4:checked)) #ps5 .tile-badge::before,
+#practice:not(:has(#pt6:checked)) #ps5 .tile-badge::before,
+#practice:not(:has(#pt3:checked)):not(:has(#pt6:checked)) #ps5 .tile-badge::before,
+#practice:not(:has(#pt3:checked)):not(:has(#pt4:checked)) #ps5 .tile-badge::before,
+#practice:not(:has(#pt1:checked)):not(:has(#pt6:checked)) #ps5 .tile-badge::before,
+#practice:not(:has(#pt1:checked)):not(:has(#pt4:checked)) #ps5 .tile-badge::before {
+  content: "\1F512";
+}
+#practice:not(:has(#pt2:checked)) #ps3 .sr-blocked,
+#practice:not(:has(#pt5:checked)) #ps3 .sr-blocked,
+#practice:not(:has(#pt1:checked)):not(:has(#pt5:checked)) #ps3 .sr-blocked,
+#practice:not(:has(#pt1:checked)):not(:has(#pt2:checked)) #ps3 .sr-blocked,
+#practice:not(:has(#pt3:checked)):not(:has(#pt5:checked)) #ps3 .sr-blocked,
+#practice:not(:has(#pt3:checked)):not(:has(#pt2:checked)) #ps3 .sr-blocked,
+#practice:not(:has(#pt4:checked)) #ps5 .sr-blocked,
+#practice:not(:has(#pt6:checked)) #ps5 .sr-blocked,
+#practice:not(:has(#pt3:checked)):not(:has(#pt6:checked)) #ps5 .sr-blocked,
+#practice:not(:has(#pt3:checked)):not(:has(#pt4:checked)) #ps5 .sr-blocked,
+#practice:not(:has(#pt1:checked)):not(:has(#pt6:checked)) #ps5 .sr-blocked,
+#practice:not(:has(#pt1:checked)):not(:has(#pt4:checked)) #ps5 .sr-blocked {
+  display: inline;
+}
+
+/* Cleared pairs leave the table and feed the counters */
+#practice:has(#pt1:checked):has(#pt3:checked) :is(#ps1, #ps3),
+#practice:has(#pt2:checked):has(#pt5:checked) :is(#ps2, #ps5),
+#practice:has(#pt4:checked):has(#pt6:checked) :is(#ps4, #ps6) {
+  visibility: hidden;
+  opacity: 0;
+  scale: 0.6;
+  rotate: 8deg;
+  counter-increment: cleared 1 picked -1;
+}
